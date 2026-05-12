@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kit de Herramientas IA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: #fcfaf7; 
+            color: #2d2a26; 
+            scroll-behavior: smooth;
+        }
+        .glass-card { 
+            background: rgba(255, 255, 255, 0.7); 
+            backdrop-filter: blur(10px); 
+            border: 1px solid rgba(231, 229, 228, 0.5); 
+        }
+        .tool-card { 
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .tool-card:hover { 
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.05);
+            border-color: #d6d3d1;
+        }
+        .filter-btn.active {
+            background-color: #1c1917;
+            color: white;
+            border-color: #1c1917;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Chosen Palette: Sandstone & Charcoal (Minimalista y Orgánico) -->
+    <!-- Application Structure Plan: Se presenta una SPA diseñada como un directorio técnico de alta eficiencia. El objetivo es eliminar cualquier fricción visual para que el usuario pueda localizar herramientas de diseño, estudio o desarrollo de modelos rápidamente. Se utiliza un sistema de grid dinámico y filtrado reactivo. -->
+    <!-- Visualization & Content Choices: 
+        1. Listado de Recursos: Cada ficha técnica detalla el propósito específico, categoría y modelo de acceso.
+        2. Arquitectura de Información: Se prioriza el acceso directo (link) y la claridad en el uso de la IA.
+        3. Diseño Visual: Se emplean caracteres Unicode para representar íconos y Tailwind para la estructura responsiva.
+        CONFIRMACIÓN: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <nav class="sticky top-0 z-50 glass-card border-b border-stone-200">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 bg-stone-900 rounded-lg flex items-center justify-center text-white font-black text-sm">KIT</div>
+                <span class="text-sm font-extrabold text-stone-900 tracking-tight uppercase">AI Toolkit 2026</span>
+            </div>
+            <div id="toolCounter" class="text-[10px] uppercase tracking-widest text-stone-400 font-bold hidden sm:block">
+                --
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-6 py-12">
+        <header class="mb-12 border-b border-stone-100 pb-10">
+            <h1 class="text-5xl md:text-6xl font-extrabold text-stone-900 mb-4 tracking-tighter">Kit de Herramientas</h1>
+            <p class="text-lg text-stone-500 max-w-3xl leading-relaxed">
+                Soluciones y plataformas de Inteligencia Artificial para diseñar, estudiar o para crear nuestros propios modelos de IA.
+            </p>
+        </header>
+
+        <section id="directory">
+            <div class="flex flex-wrap gap-2 mb-10" id="filterContainer">
+                <!-- Filtros generados por JS -->
+            </div>
+
+            <div id="toolsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Tarjetas generadas por JS -->
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-stone-200 py-10 mt-20 text-center">
+        <p class="text-stone-400 text-[10px] font-bold uppercase tracking-[0.2em]">Acceso a Recursos de Vanguardia • 2026</p>
+    </footer>
+
+    <script>
+        const toolsData = [
+            { name: "Claude (Anthropic)", cat: "Modelos & Chat", use: "Redacción natural, análisis de documentos y razonamiento ético superior.", price: "Freemium", link: "https://claude.ai", icon: "🧠" },
+            { name: "ChatGPT (OpenAI)", cat: "Modelos & Chat", use: "Multimodalidad avanzada (Voz, Visión, DALL-E) y GPTs personalizados.", price: "Freemium", link: "https://chatgpt.com", icon: "🤖" },
+            { name: "Gemini (Google)", cat: "Modelos & Chat", use: "Integración nativa con Google Workspace y ventana de contexto masiva.", price: "Freemium", link: "https://gemini.google.com", icon: "♊" },
+            { name: "Copilot (Microsoft)", cat: "Productividad", use: "Asistente de IA integrado en Windows, Office y búsqueda web.", price: "Gratis/Pago", link: "https://copilot.microsoft.com", icon: "🖥️" },
+            { name: "Grok (xAI)", cat: "Modelos & Chat", use: "IA con acceso a datos en tiempo real de la plataforma X.", price: "Suscripción", link: "https://x.ai", icon: "✖️" },
+            { name: "Deepseek", cat: "Modelos & Chat", use: "Modelos de alta eficiencia especializados en lógica y programación.", price: "Gratis", link: "https://www.deepseek.com", icon: "🔍" },
+            { name: "Meta AI", cat: "Modelos & Chat", use: "IA integrada en WhatsApp, Instagram y Facebook para uso diario.", price: "Gratis", link: "https://meta.ai", icon: "♾️" },
+            { name: "Le Chat (Mistral)", cat: "Modelos & Chat", use: "La alternativa europea líder con modelos abiertos y potentes.", price: "Freemium", link: "https://chat.mistral.ai", icon: "🇫🇷" },
+            { name: "Perplexity", cat: "Investigación", use: "Motor de respuestas con fuentes citadas y navegación web activa.", price: "Freemium", link: "https://perplexity.ai", icon: "🌐" },
+            { name: "Whisper", cat: "Audio", use: "Sistema de reconocimiento de voz automático con precisión humana.", price: "Código Abierto", link: "https://openai.com/research/whisper", icon: "🎤" },
+            { name: "Midjourney", cat: "Imagen & Video", use: "Generación de imágenes con la mayor calidad artística y fotorrealista.", price: "Pago", link: "https://midjourney.com", icon: "📸" },
+            { name: "Leonardo AI", cat: "Imagen & Video", use: "Plataforma de generación de imágenes con control fino de modelos.", price: "Freemium", link: "https://leonardo.ai", icon: "🦁" },
+            { name: "Veo3 (Google)", cat: "Imagen & Video", use: "Generación de video cinematográfico en alta resolución.", price: "Acceso Limitado", link: "https://deepmind.google/technologies/veo/", icon: "🎬" },
+            { name: "Suno", cat: "Audio", use: "Creación de música completa y canciones con letras desde texto.", price: "Freemium", link: "https://suno.com", icon: "🎵" },
+            { name: "Gamma", cat: "Diseño & Web", use: "Creación instantánea de presentaciones, documentos y páginas web.", price: "Freemium", link: "https://gamma.app", icon: "⚡" },
+            { name: "NotebookLM", cat: "Estudio & Invest.", use: "Asistente de notas que analiza documentos y crea resúmenes de audio.", price: "Gratis", link: "https://notebooklm.google.com", icon: "📚" },
+            { name: "Zapier", cat: "Automatización", use: "Conexión de miles de apps para automatizar flujos de trabajo sin código.", price: "Freemium", link: "https://zapier.com", icon: "🔗" },
+            { name: "Make", cat: "Automatización", use: "Automatización visual avanzada con lógica compleja y APIs.", price: "Freemium", link: "https://make.com", icon: "🏗️" },
+            { name: "Teachable Machine", cat: "Creación Modelos", use: "Entrenamiento rápido y visual de modelos de IA sin programar.", price: "Gratis", link: "https://teachablemachine.withgoogle.com", icon: "🎓" },
+            { name: "TensorFlow", cat: "Creación Modelos", use: "Ecosistema de código abierto para aprendizaje profundo profesional.", price: "Gratis", link: "https://tensorflow.org", icon: "⚙️" },
+            { name: "Orange", cat: "Creación Modelos", use: "Minería de datos y machine learning mediante programación visual.", price: "Gratis", link: "https://orangedatamining.com", icon: "🍊" }
+        ];
+
+        let currentFilter = 'Todas';
+
+        function renderFilters() {
+            const categories = ['Todas', ...new Set(toolsData.map(t => t.cat))];
+            const container = document.getElementById('filterContainer');
+            
+            container.innerHTML = categories.map(cat => `
+                <button onclick="applyFilter('${cat}')" 
+                    class="px-5 py-2.5 rounded-full text-[11px] font-extrabold uppercase tracking-widest border transition-all
+                    ${currentFilter === cat ? 'bg-stone-900 text-white border-stone-900 shadow-lg shadow-stone-200' : 'bg-white text-stone-500 border-stone-200 hover:border-stone-400'}">
+                    ${cat}
+                </button>
+            `).join('');
+        }
+
+        function renderTools() {
+            const grid = document.getElementById('toolsGrid');
+            const counter = document.getElementById('toolCounter');
+            const filtered = currentFilter === 'Todas' ? toolsData : toolsData.filter(t => t.cat === currentFilter);
+            
+            counter.innerText = `${filtered.length} RECURSOS DISPONIBLES`;
+            
+            grid.innerHTML = filtered.map(tool => `
+                <div class="tool-card glass-card p-7 rounded-3xl flex flex-col h-full">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="text-4xl filter grayscale hover:grayscale-0 transition-all cursor-default">${tool.icon}</div>
+                        <span class="text-[9px] font-black bg-stone-100 text-stone-500 px-3 py-1.5 rounded-full border border-stone-200 uppercase tracking-widest">${tool.price}</span>
+                    </div>
+                    <div class="flex-grow">
+                        <h3 class="text-xl font-extrabold mb-3 text-stone-900">${tool.name}</h3>
+                        <p class="text-stone-500 text-sm leading-relaxed mb-6">${tool.use}</p>
+                    </div>
+                    <div class="pt-5 border-t border-stone-100 flex justify-between items-center">
+                        <span class="text-[10px] font-bold text-stone-400 uppercase tracking-widest">${tool.cat}</span>
+                        <a href="${tool.link}" target="_blank" class="text-[11px] font-black text-stone-900 hover:tracking-wider transition-all flex items-center gap-1">
+                            ACCEDER ↗
+                        </a>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function applyFilter(cat) {
+            currentFilter = cat;
+            renderFilters();
+            renderTools();
+        }
+
+        window.onload = () => {
+            renderFilters();
+            renderTools();
+        };
+    </script>
+</body>
+</html>
